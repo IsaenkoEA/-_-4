@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Эвенский язык · Диалог «Семья ест рыбу» · Урок 4</title>
+    <!-- Современный шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9f0e6 0%, #cddfc4 100%);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* главный контейнер */
+        .app-container {
+            max-width: 880px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.3);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* шапка */
+        .hero {
+            background: #2c5e2f;
+            background: linear-gradient(120deg, #1f4a22, #367a3a);
+            padding: 2rem 1.8rem;
+            text-align: center;
+            color: #fef6cf;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 i {
+            background: #ffcf7a;
+            color: #2a572a;
+            padding: 8px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+        }
+
+        .hero p {
+            margin-top: 0.5rem;
+            opacity: 0.9;
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+
+        /* панель прогресса */
+        .stats-bar {
+            background: #fef3e0;
+            padding: 0.8rem 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #ffddb0;
+        }
+
+        .mastery-badge {
+            background: #3a6b3e;
+            color: #fff2cf;
+            border-radius: 60px;
+            padding: 0.3rem 1rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 8px;
+            background: #ddd0b6;
+            border-radius: 20px;
+            overflow: hidden;
+            max-width: 280px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #f39c12;
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+
+        .reset-btn {
+            background: none;
+            border: none;
+            color: #a66b2f;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: 0.1s;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+        }
+
+        .reset-btn:hover {
+            background: #ffebcd;
+        }
+
+        /* основная карточка с диалогом */
+        .dialogue-stage {
+            padding: 2rem 2rem 1.5rem;
+            background: #ffffff;
+        }
+
+        .phrase-card {
+            background: #fefaf2;
+            border-radius: 2rem;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            transition: all 0.2s;
+            border: 1px solid #ffe1b3;
+        }
+
+        .speaker-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e9dbc9;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #5a3d20;
+            margin-bottom: 1rem;
+        }
+
+        .evenki-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1f4821;
+            line-height: 1.3;
+            margin: 0.8rem 0 0.5rem;
+            word-break: break-word;
+            letter-spacing: -0.2px;
+        }
+
+        /* поле ввода перевода */
+        .translation-area {
+            margin-top: 1.5rem;
+        }
+
+        .label-input {
+            font-weight: 600;
+            color: #7b562e;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            border: 1.5px solid #ecdcaa;
+            border-radius: 60px;
+            background: white;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+            outline: none;
+        }
+
+        .input-field:focus {
+            border-color: #f5a33c;
+            box-shadow: 0 0 0 3px #ffe1ba;
+        }
+
+        .check-button {
+            background: #417d44;
+            border: none;
+            padding: 0.8rem 1.6rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+            width: fit-content;
+        }
+
+        .check-button:hover {
+            background: #2c5e2f;
+            transform: scale(0.98);
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 1.5rem;
+            font-size: 0.9rem;
+            background: #f4efe6;
+            color: #5b4a34;
+            border-left: 5px solid #ddb067;
+        }
+
+        .feedback.success {
+            background: #e0f3da;
+            color: #2d6320;
+            border-left-color: #4caf50;
+        }
+
+        .feedback.error {
+            background: #ffede8;
+            color: #bc4e2c;
+            border-left-color: #e67e22;
+        }
+
+        /* навигация */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 2rem 2rem;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            background: #cba66e;
+            border: none;
+            padding: 0.7rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:disabled {
+            background: #dbc39c;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .nav-btn:not(:disabled):hover {
+            background: #a67c46;
+            transform: translateY(-2px);
+        }
+
+        .complete-message {
+            background: #e6d5b5;
+            text-align: center;
+            padding: 1rem;
+            margin: 0 2rem 1.5rem;
+            border-radius: 3rem;
+            font-weight: bold;
+            color: #3f6321;
+        }
+
+        @media (max-width: 600px) {
+            .evenki-text {
+                font-size: 1.3rem;
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .stats-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .progress-track {
+                max-width: none;
+            }
+            .dialogue-stage {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="appRoot">
+    <div class="hero">
+        <h1>
+            <i class="fas fa-fish"></i> 
+            Семья ест рыбу
+            <i class="fas fa-utensils"></i>
+        </h1>
+        <p>Быстринский диалект эвенского языка · Урок 4 · Диалоговый тренажёр</p>
+    </div>
+
+    <div class="stats-bar">
+        <div class="mastery-badge" id="masteryStats">Освоено: 0 / 10</div>
+        <div class="progress-track">
+            <div class="progress-fill" id="globalProgress"></div>
+        </div>
+        <button class="reset-btn" id="resetAllBtn"><i class="fas fa-sync-alt"></i> Сбросить прогресс</button>
+    </div>
+
+    <div class="dialogue-stage" id="dialogueContainer">
+        <!-- динамически подставится карточка текущей фразы -->
+    </div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn"><i class="fas fa-arrow-left"></i> Назад</button>
+        <button class="nav-btn" id="nextBtn">Вперёд <i class="fas fa-arrow-right"></i></button>
+    </div>
+</div>
+
+<script>
+    // ---------- ДИАЛОГ УРОКА 4 «СЕМЬЯ ЕСТ РЫБУ» (из файла «Темы_драфт-2.pdf») ----------
+    const DIALOG = [
+        { speaker: "Таня (Тэкчэнэ)", evenki: "Акму дютки эмнин?", translation: "Папа пришёл домой?" },
+        { speaker: "Мама (экму)", evenki: "Иӈэ, акму эмнин.", translation: "Да, папа пришёл." },
+        { speaker: "Таня", evenki: "Би дибэмшэм, дибгар!", translation: "Я голодна, давайте поедим!" },
+        { speaker: "Мама", evenki: "Мачалы ачча, эчин эмнэ. Алаткар.", translation: "Вася не пришёл. Давайте подождём Васю." },
+        { speaker: "Вася (Мачалы)", evenki: "Дорова! Би эмниву.", translation: "Привет! Я пришёл." },
+        { speaker: "Мама", evenki: "Инэӈ экму оллав олерин. Диблилла!", translation: "Сегодня мама приготовила рыбу. Ешьте!" },
+        { speaker: "Таня", evenki: "Далла! Тэкэн, экму.", translation: "Вкусно! Спасибо, мама." },
+        { speaker: "Вася", evenki: "Олла эшни далла! Так ачча.", translation: "Рыба невкусная! Нет соли." },
+        { speaker: "Мама", evenki: "Эле так, таку галилла.", translation: "Вот соль, возьмите соль." },
+        { speaker: "Таня и Вася", evenki: "Тэкэн, экму!", translation: "Спасибо, мама!" }
+    ];
+
+    // Прогресс: каждый шаг (true = правильно переведено)
+    let mastered = new Array(DIALOG.length).fill(false);
+    let currentIdx = 0;
+
+    // DOM элементы
+    const container = document.getElementById("dialogueContainer");
+    const masteryStatsSpan = document.getElementById("masteryStats");
+    const globalProgressFill = document.getElementById("globalProgress");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const resetBtn = document.getElementById("resetAllBtn");
+
+    // ---------- Сохранение / загрузка из localStorage ----------
+    function saveProgress() {
+        localStorage.setItem("evenki_dialog_lesson4", JSON.stringify(mastered));
+    }
+
+    function loadProgress() {
+        const saved = localStorage.getItem("evenki_dialog_lesson4");
+        if (saved) {
+            try {
+                const arr = JSON.parse(saved);
+                if (arr.length === DIALOG.length) {
+                    mastered = arr;
+                }
+            } catch(e) {}
+        }
+        updateStatsUI();
+    }
+
+    function updateStatsUI() {
+        const masteredCount = mastered.filter(v => v === true).length;
+        const total = DIALOG.length;
+        masteryStatsSpan.innerText = `Освоено: ${masteredCount} / ${total}`;
+        const percent = (masteredCount / total) * 100;
+        globalProgressFill.style.width = percent + "%";
+        // если все освоены, показать сообщение внизу
+        const existingMsg = document.querySelector(".complete-message");
+        if (masteredCount === total && !existingMsg) {
+            const msgDiv = document.createElement("div");
+            msgDiv.className = "complete-message";
+            msgDiv.innerHTML = "🎉 Поздравляем! Вы полностью освоили диалог «Семья ест рыбу»! 🎉";
+            const parent = container?.parentNode;
+            if (parent && !document.querySelector(".complete-message")) {
+                parent.insertBefore(msgDiv, document.querySelector(".nav-buttons"));
+            }
+        } else if (masteredCount !== total && existingMsg) {
+            existingMsg.remove();
+        }
+    }
+
+    // ---------- Отрисовка текущего шага ----------
+    function renderCurrentStep() {
+        if (!container) return;
+        const step = DIALOG[currentIdx];
+        const isAlreadyMastered = mastered[currentIdx];
+        
+        container.innerHTML = `
+            <div class="phrase-card">
+                <div class="speaker-tag">
+                    <i class="fas fa-user-astronaut"></i> ${step.speaker}
+                </div>
+                <div class="evenki-text">${step.evenki}</div>
+                <div class="translation-area">
+                    <div class="label-input"><i class="fas fa-language"></i> Ваш перевод на русский:</div>
+                    <div class="input-group">
+                        <input type="text" id="userTransInput" class="input-field" placeholder="Напишите перевод..." autocomplete="off" value="">
+                        <button id="checkTransBtn" class="check-button"><i class="fas fa-check-circle"></i> Проверить</button>
+                    </div>
+                    <div class="feedback" id="feedbackMsg">
+                        ${isAlreadyMastered ? "✅ Вы уже перевели эту фразу. Отлично!" : "✏️ Введите перевод и нажмите «Проверить»."}
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const inputField = document.getElementById("userTransInput");
+        const checkBtn = document.getElementById("checkTransBtn");
+        const feedbackDiv = document.getElementById("feedbackMsg");
+
+        // Если уже освоено – можно показать подсказку, поле не блокируем, но можно дать возможность исправиться
+        if (isAlreadyMastered && inputField) {
+            inputField.placeholder = "Уже освоено ✨";
+        }
+
+        function checkTranslation() {
+            const userAnswer = inputField.value.trim();
+            if (userAnswer === "") {
+                feedbackDiv.innerHTML = "<i class='fas fa-exclamation-triangle'></i> Пожалуйста, введите перевод фразы.";
+                feedbackDiv.classList.add("error");
+                feedbackDiv.classList.remove("success");
+                return;
+            }
+            // нормализация: приводим к нижнему регистру, убираем знаки препинания, лишние пробелы
+            const normalize = (s) => s.toLowerCase().replace(/[.,!?;:—\-()]/g, '').replace(/\s+/g, ' ').trim();
+            const expectedNorm = normalize(step.translation);
+            const userNorm = normalize(userAnswer);
+            
+            let isCorrect = (userNorm === expectedNorm);
+            // если не точно, но почти совпадает (например, опечатка) – дадим второй шанс с подтверждением
+            if (!isCorrect && (userNorm.includes(expectedNorm) || expectedNorm.includes(userNorm) || 
+                (expectedNorm.length > 5 && userNorm.length > 5 && userNorm.slice(0,10) === expectedNorm.slice(0,10)))) {
+                if (confirm("Ответ очень близок к правильному. Принять как верный?")) {
+                    isCorrect = true;
+                }
+            }
+            
+            if (isCorrect) {
+                if (!mastered[currentIdx]) {
+                    mastered[currentIdx] = true;
+                    saveProgress();
+                    updateStatsUI();
+                    feedbackDiv.innerHTML = "<i class='fas fa-check-circle'></i> ✔️ Абсолютно верно! Фраза засчитана.";
+                    feedbackDiv.classList.add("success");
+                    feedbackDiv.classList.remove("error");
+                    // перерисуем, чтобы отобразить "уже освоено"
+                    renderCurrentStep();
+                } else {
+                    feedbackDiv.innerHTML = "<i class='fas fa-smile-wink'></i> Уже было правильно! Крепкие знания.";
+                    feedbackDiv.classList.add("success");
+                    feedbackDiv.classList.remove("error");
+                }
+            } else {
+                feedbackDiv.innerHTML = `<i class='fas fa-times-circle'></i> Неверно. Ожидаемый перевод: «${step.translation}». Попробуйте ещё раз.`;
+                feedbackDiv.classList.add("error");
+                feedbackDiv.classList.remove("success");
+            }
+        }
+
+        if (checkBtn) checkBtn.addEventListener("click", checkTranslation);
+        if (inputField) {
+            inputField.addEventListener("keypress", (e) => {
+                if (e.key === "Enter") checkTranslation();
+            });
+        }
+        
+        // управление активностью кнопок навигации
+        prevBtn.disabled = (currentIdx === 0);
+        nextBtn.disabled = (currentIdx === DIALOG.length - 1);
+    }
+
+    // ---------- Навигация ----------
+    function goPrev() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            renderCurrentStep();
+        }
+    }
+
+    function goNext() {
+        if (currentIdx < DIALOG.length - 1) {
+            currentIdx++;
+            renderCurrentStep();
+        }
+    }
+
+    function resetAllProgress() {
+        if (confirm("Сбросить прогресс всего диалога? Все данные будут удалены.")) {
+            mastered.fill(false);
+            saveProgress();
+            updateStatsUI();
+            currentIdx = 0;
+            renderCurrentStep();
+        }
+    }
+
+    // инициализация
+    loadProgress();
+    renderCurrentStep();
+    
+    prevBtn.addEventListener("click", goPrev);
+    nextBtn.addEventListener("click", goNext);
+    resetBtn.addEventListener("click", resetAllProgress);
+</script>
+</body>
+</html>
